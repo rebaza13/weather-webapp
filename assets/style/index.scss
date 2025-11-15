@@ -1,0 +1,180 @@
+@use '_variables' as *;
+@use '_reset' as *;
+
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0 $space-64;
+    align-items: center;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 1rem 2rem;
+
+    &__button {
+        display: flex;
+        gap: $space-8;
+        color: white;
+        background-color: $color-secondary;
+        padding: $space-8 $space-8;
+        border-radius: $radius-8;
+    }
+}
+
+.title {
+    text-align: center;
+    font-size: $space-64;
+}
+
+.search {
+    display: flex;
+    justify-content: center;
+    margin: $space-24 0;
+    gap: $space-16;
+
+    &__input-container{
+        display: flex;
+        background-color: $color-secondary;
+        padding: $space-8 $space-16;
+        border-radius: $radius-8;
+        gap: $space-8;
+    }
+
+    &__input {
+        background: none;
+        border: none;
+        color: $color-text;
+        font-size: $space-16;
+        width: 400px;
+
+        &::placeholder {
+            color: $color-text-soft;
+        }
+    }
+
+    &__button {
+        background-color: $color-tertiary;
+        color: $color-text;
+        border: none;
+        padding: $space-8 $space-16;
+        border-radius: $radius-8;
+        cursor: pointer;
+    }
+}
+
+// grid
+.main {
+    display: grid;
+    grid-template-columns: 800px 400px;
+    gap: $space-32;
+    grid-template-rows: auto auto auto;
+   
+
+    grid-template-areas: 
+        "current  hourly"
+        "details  hourly"
+        "forecast hourly";
+
+    &__current {
+        grid-area: current;
+        position: relative;
+        height: 300px;
+        &-bg{
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        &-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+        &-location {
+            padding-left: $space-16;
+        }
+        &-location-city {
+            font-size: $space-24;
+            font-weight: bold;
+        }
+        &-location-date {
+            font-size: $space-16;
+            color: $color-text-soft;
+        }
+
+
+        &-degree{
+            display: flex;
+            align-items: center;
+            gap: $space-32;
+               &-value {
+                font-size: $space-64;
+                font-weight: bold;
+                margin-right: $space-8;
+            }
+
+            &-icon {
+                width: $space-64;
+                height: $space-64;
+            }
+        }
+
+       
+        
+       
+    }
+
+    &__hourly {
+        grid-area: hourly;
+        grid-column: 2/3;
+        grid-row: 1/4;
+        background-color: $color-secondary;
+        border-radius: $radius-16;
+    }
+
+    &__details {
+        grid-area: details;
+        display: flex;
+        gap: $space-16;
+        flex-wrap: wrap;
+        width: 100%;
+
+        &-item {
+            flex-grow: 1;
+            background-color: $color-secondary;
+            padding: $space-16;
+            border-radius: $radius-16;
+            height: 120px;
+         
+        }
+    }
+
+    &__forecast {
+        grid-area: forecast;
+
+        &-title {
+            margin-bottom: $space-16;
+            font-size: x-large;
+        }
+        &-cards {
+            display: flex;
+            gap: $space-16;
+            flex-grow: 1;
+        }
+
+        &-card {
+            background-color: $color-secondary;
+            padding: $space-16;
+            border-radius: $radius-16;
+            flex-grow: 1;
+            height: 160px;
+        }
+    }
+}
